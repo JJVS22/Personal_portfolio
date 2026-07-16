@@ -6,6 +6,7 @@ export default function App() {
   const toggleExpand = (index) => {
     setExpanded((prev) => ({ ...prev, [index]: !prev[index] }));
   };
+
   const projects = [
     {
       title: "Fire Extinguisher Robot",
@@ -33,6 +34,7 @@ export default function App() {
       videoUrl: "https://youtu.be/D0SWowf5D5c",
     },
   ]
+
   const jobs = [
     {
       role: "Part-Time Basketball Coach",
@@ -47,11 +49,8 @@ export default function App() {
       work_description: "renew company computers, solve workers' IT problem",
     }
   ]
+
   return (
-
-
-
-
     <main className="min-h-screen bg-slate-100 text-slate-900">
       <div
         className={
@@ -110,8 +109,6 @@ export default function App() {
                 : "min-h-screen bg-slate-50 text-slate-800"
             }
           >
-
-
             <nav className="mt-8 flex flex-col gap-4"></nav>
             <button
               onClick={() => setDarkMode(!darkMode)}
@@ -124,31 +121,17 @@ export default function App() {
               {darkMode ? "☀️ Bright Mode" : "🌙 Dark Mode"}
             </button><br></br><br></br>
             
-            <a href="#aboutme"
-              className="mt-8 rounded-lg border px-4 py-2 text-left" className={
-                darkMode
-                  ? " rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white shadow-lg hover:border-sky-400"
-                  : " rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 shadow-lg hover:border-sky-500"
-              } href="#aboutme">About Me</a> <br></br><br></br>
-            <a href="#projects"
-              className="mt-8 rounded-lg border px-4 py-2 text-left" className={
-                darkMode
-                  ? " rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white shadow-lg hover:border-sky-400"
-                  : " rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 shadow-lg hover:border-sky-500"
-              } href="#project">Project Experience </a> <br></br><br></br>
-            <a href="#job"
-              className="mt-8 rounded-lg border px-4 py-2 text-left" className={
-                darkMode
-                  ? " rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white shadow-lg hover:border-sky-400"
-                  : " rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 shadow-lg hover:border-sky-500"
-              } href="#job">Job Experience</a> <br></br><br></br>
-            <a href="#contact"
-              className="mt-8 rounded-lg border px-4 py-2 text-left" className={
-                darkMode
-                  ? " rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white shadow-lg hover:border-sky-400"
-                  : " rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 shadow-lg hover:border-sky-500"
-              } href="#contact">Contact</a> <br></br><br></br>
+            <SideBarTabs darkMode={darkMode} href={"#aboutme"} title={"About Me"}/>
+            <br></br><br></br>
 
+            <SideBarTabs darkMode={darkMode} href={"#project"} title={"Project Experience"}/>
+            <br></br><br></br>
+
+            <SideBarTabs darkMode={darkMode} href={"#job"} title={"Job Experience"}/>
+            <br></br><br></br>
+
+            <SideBarTabs darkMode={darkMode} href={"#contact"} title={"Contact"}/>
+            <br></br><br></br>
 
           </div>
         </aside>
@@ -364,4 +347,15 @@ export default function App() {
       </div>
     </main>
   )
+}
+
+function SideBarTabs(props) {
+    return (
+       <a href="#aboutme"
+         className="mt-8 rounded-lg border px-4 py-2 text-left" className={
+           props.darkMode
+             ? " rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white shadow-lg hover:border-sky-400"
+             : " rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 shadow-lg hover:border-sky-500"
+         } href={props.href}>{props.title}</a> 
+    )
 }
